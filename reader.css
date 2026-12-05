@@ -313,7 +313,8 @@ article p {
   border-top: 1px solid var(--line);
   padding-top: 20px;
 }
-.pagination button {
+.pagination button,
+#page-translation {
   background: transparent;
   color: var(--green);
   border: 1px solid var(--line);

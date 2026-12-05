@@ -36,6 +36,10 @@ const labels = {
     enDict: "Wiktionary",
     printed: "p.",
     translated: "Traduction",
+    showPage: "Lire la traduction complète",
+    showOriginal: "Revenir au texte espagnol",
+    translationHelp: "Traduction française de la page en cours.",
+    signature: "Madrid, le 23 novembre 1890 · Laong-Laan",
   },
   en: {
     brand: "Rizal Reader",
@@ -72,6 +76,10 @@ const labels = {
     enDict: "Wiktionary",
     printed: "p.",
     translated: "Translation",
+    showPage: "Read the full translation",
+    showOriginal: "Return to the Spanish text",
+    translationHelp: "English translation of the current page.",
+    signature: "Madrid, 23 November 1890 · Laong-Laan",
   },
 };
 const sections = [
@@ -379,12 +387,22 @@ function renderNav() {
     nav.append(a);
   });
 }
+let showingTranslation = false;
 function renderChapter() {
   const a = sections[chapter][0],
     b = sections[chapter + 1]?.[0] ?? reading.length;
   const frag = document.createDocumentFragment();
+  const toggle = $("#page-translation");
+  toggle.hidden = false;
+  toggle.textContent = L(showingTranslation ? "showOriginal" : "showPage");
+  article.lang = showingTranslation ? language : "es";
+  $('[data-i="help"]').textContent = L(showingTranslation ? "translationHelp" : "help");
   words = [];
   for (let p = a; p < b; p++) {
+    if (showingTranslation) {
+      frag.append(el("p", reading[p].map(sentence => sentence[language]).join(" ")));
+      continue;
+    }
     const paragraph = el("p");
     reading[p].forEach((sentence, s) => {
       if (s) paragraph.append(" ");
@@ -405,7 +423,7 @@ function renderChapter() {
   }
   if (chapter === sections.length - 1)
     frag.append(
-      el("p", "Madrid, 23 de Noviembre (1890) · Laong-Laan", "signature"),
+      el("p", showingTranslation ? L("signature") : "Madrid, 23 de Noviembre (1890) · Laong-Laan", "signature"),
     );
   article.replaceChildren(frag);
   $("#heading").textContent = chapterTitle(chapter);
@@ -435,6 +453,11 @@ $("#contents-toggle").onclick = () =>
     "aria-expanded",
     String($("aside").classList.toggle("open")),
   );
+$("#page-translation").onclick = () => {
+  showingTranslation = !showingTranslation;
+  hideTip();
+  renderChapter();
+};
 $("#about").onclick = showAbout;
 $("#close").onclick = () => dialog.close();
 dialog.addEventListener("click", (ev) => {

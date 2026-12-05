@@ -5,6 +5,7 @@
 Lire en espagnol *Mariang Maquiling (Leyenda Tagala)*, récit daté du 23 novembre 1890. Les traductions, les notices et les polices sont livrées avec le site. Le lecteur fonctionne dans un navigateur sans compte ni clé de traduction.
 
 - Survolez un mot pour obtenir sa traduction. Un clic ou un toucher ouvre sa fiche.
+- « Lire la traduction complète » affiche tous les paragraphes de la section en français ou en anglais. Le même bouton permet de revenir à l’espagnol.
 - La fiche affiche la phrase espagnole et sa traduction, le lemme, les sens disponibles, l’étymologie documentée et la fonction du mot dans cette phrase.
 - Choisissez Français ou English en haut de la page. Au clavier, Tab permet d’entrer dans le texte, les flèches gauche et droite de passer d’un mot à l’autre, Entrée d’ouvrir une fiche et Échap de la fermer.
 
